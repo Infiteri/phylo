@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+    --icon-color: #000000;
+    --sign-button-slide-degree: -15deg
+}
+
+@keyframes wave {
+    0% {
+        transform: translateY(var(--wave-bottom));
+    }
+
+    50% {
+        transform: translateY(var(--wave-top));
+    }
+
+    100% {
+        transform: translateY(var(--wave-bottom));
+    }
+}
+
+.slide-fill {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.slide-fill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -10px;
+    width: 120%;
+    height: 100%;
+    background: #111;
+    z-index: -1;
+    transition: transform .8s ease-out;
+    transform: translateX(-100%) skewX(var(--sign-button-slide-degree, -15deg));
+}
+
+.slide-fill:hover::before {
+    transform: translateX(0) skewX(0deg);
+}
