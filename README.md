@@ -8,18 +8,18 @@ This app has been a little side project with no real idea behind it and it all c
 
 ### backend
 
-```bash
-cd backend
-mvn spring-boot:run
-```
-
-before that tho you need a mysql database. run the schema file:
+the first step is setting up the MySQL database, the following script sets up the tabels and database
 
 ```bash
 mysql -u root -p < phylo.sql
 ```
+after that copy `backend/src/main/resources/application.properties.template` to `backend/src/main/resources/application.properties` and fill in your database credentials.
+(note that if any issues with running this project appear, adding or chaning fields in this file might fix the issue)
 
-then copy `backend/src/main/resources/application.properties.template` to `backend/src/main/resources/application.properties` and fill in your database credentials.
+```bash
+cd backend
+mvn spring-boot:run
+```
 
 ### frontend
 
